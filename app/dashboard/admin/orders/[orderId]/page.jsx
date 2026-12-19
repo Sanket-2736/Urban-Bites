@@ -121,7 +121,14 @@ export default function OrderDetailPage() {
       `${item.productName} (${item.quantity}x)`
     ).join('\n• ');
 
-    const message = `Hi ${updatedOrder.customerName},\n\nYour payment has been verified! ✅\n\nOrder Details:\n• ${items}\n\nAmount: ₹${updatedOrder.finalAmount}\n\nYour order is being prepared. We'll notify you when it's ready!\n\nThank you for ordering with Urban Bites! 🍽️`;
+    let mainMessage = '';
+    if (updatedOrder.orderType === 'DINE_IN') {
+      mainMessage = `Please be present at table ${updatedOrder.tableNumber} ASAP. Your order is ready! 🍽️`;
+    } else if (updatedOrder.orderType === 'TAKEAWAY') {
+      mainMessage = `Please be present within 20 minutes to pick up your parcel. Your order is being prepared! 📦`;
+    }
+
+    const message = `Hi ${updatedOrder.customerName},\n\nYour payment has been verified! ✅\n\nOrder Details:\n• ${items}\n\nAmount: ₹${updatedOrder.finalAmount}\n\n${mainMessage}\n\nThank you for ordering with Urban Bites! 🍽️`;
     
     setWhatsappMessage(message);
     setShowWhatsAppModal(true);

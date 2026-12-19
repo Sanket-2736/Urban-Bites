@@ -66,6 +66,17 @@ export async function PUT(request) {
 
     const allowedFields = [
       'cafeName',
+      'cafeEmail',
+      'cafeMobile',
+      'cafeAddress',
+      'cafeCity',
+      'cafeState',
+      'cafePincode',
+      'openingTime',
+      'closingTime',
+      'dineInEnabled',
+      'takeawayEnabled',
+      'maxTablesAvailable',
       'cafeDescription',
       'contactNumber',
       'contactEmail',

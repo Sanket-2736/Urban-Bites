@@ -7,6 +7,47 @@ const cafeSettingsSchema = new mongoose.Schema(
       required: [true, 'Cafe name is required'],
       trim: true,
     },
+    cafeEmail: {
+      type: String,
+      lowercase: true,
+    },
+    cafeMobile: {
+      type: String,
+    },
+    cafeAddress: {
+      type: String,
+      trim: true,
+    },
+    cafeCity: {
+      type: String,
+      trim: true,
+    },
+    cafeState: {
+      type: String,
+      trim: true,
+    },
+    cafePincode: {
+      type: String,
+      trim: true,
+    },
+    openingTime: {
+      type: String,
+    },
+    closingTime: {
+      type: String,
+    },
+    dineInEnabled: {
+      type: Boolean,
+      default: true,
+    },
+    takeawayEnabled: {
+      type: Boolean,
+      default: true,
+    },
+    maxTablesAvailable: {
+      type: Number,
+      default: 10,
+    },
     cafeDescription: {
       type: String,
       trim: true,
@@ -18,15 +59,10 @@ const cafeSettingsSchema = new mongoose.Schema(
     },
     contactNumber: {
       type: String,
-      match: [/^[6-9]\d{9}$/, 'Please provide a valid Indian mobile number'],
     },
     contactEmail: {
       type: String,
       lowercase: true,
-      match: [
-        /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/,
-        'Please provide a valid email',
-      ],
     },
     address: {
       street: String,
