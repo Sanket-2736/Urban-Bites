@@ -1,6 +1,14 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import {
+  faChartColumn,
+  faCalendarDay,
+  faCreditCard,
+  faCircleCheck,
+  faIndianRupeeSign,
+} from '@fortawesome/free-solid-svg-icons';
 import styles from './dashboard.module.css';
 
 export default function AdminDashboard() {
@@ -89,7 +97,7 @@ export default function AdminDashboard() {
       {/* Key Statistics Cards */}
       <div className={styles.statsGrid}>
         <div className={styles.statCard}>
-          <div className={styles.statIcon}>📊</div>
+          <div className={styles.statIcon}><FontAwesomeIcon icon={faChartColumn} /></div>
           <div className={styles.statContent}>
             <div className={styles.statLabel}>Total Orders</div>
             <div className={styles.statValue}>{stats.totals.allOrders}</div>
@@ -97,7 +105,7 @@ export default function AdminDashboard() {
         </div>
 
         <div className={styles.statCard}>
-          <div className={styles.statIcon}>📅</div>
+          <div className={styles.statIcon}><FontAwesomeIcon icon={faCalendarDay} /></div>
           <div className={styles.statContent}>
             <div className={styles.statLabel}>Today's Orders</div>
             <div className={styles.statValue}>{stats.totals.todayOrders}</div>
@@ -105,7 +113,7 @@ export default function AdminDashboard() {
         </div>
 
         <div className={styles.statCard}>
-          <div className={styles.statIcon}>💳</div>
+          <div className={styles.statIcon}><FontAwesomeIcon icon={faCreditCard} /></div>
           <div className={styles.statContent}>
             <div className={styles.statLabel}>Pending Verification</div>
             <div className={styles.statValue}>{stats.totals.pendingPaymentVerification}</div>
@@ -113,7 +121,7 @@ export default function AdminDashboard() {
         </div>
 
         <div className={styles.statCard}>
-          <div className={styles.statIcon}>✅</div>
+          <div className={styles.statIcon}><FontAwesomeIcon icon={faCircleCheck} /></div>
           <div className={styles.statContent}>
             <div className={styles.statLabel}>Completed Orders</div>
             <div className={styles.statValue}>{stats.totals.completedOrders}</div>
@@ -121,7 +129,7 @@ export default function AdminDashboard() {
         </div>
 
         <div className={styles.statCard}>
-          <div className={styles.statIcon}>💰</div>
+          <div className={styles.statIcon}><FontAwesomeIcon icon={faIndianRupeeSign} /></div>
           <div className={styles.statContent}>
             <div className={styles.statLabel}>Total Revenue</div>
             <div className={styles.statValue}>₹{stats.totals.revenue.toLocaleString()}</div>

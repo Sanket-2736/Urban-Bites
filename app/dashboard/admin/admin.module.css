@@ -1,20 +1,23 @@
 .adminContainer {
   display: flex;
-  height: 100vh;
-  background-color: #f5f5f5;
+  min-height: 100vh;
+  padding-top: 76px;
+  background-color: #120E0C;
+  color: #F5EFE6;
 }
 
 /* Sidebar */
 .sidebar {
-  width: 250px;
-  background-color: #2c3e50;
-  color: white;
+  width: 260px;
+  background-color: #18120F;
+  color: #F5EFE6;
+  border-right: 1px solid #3A2E26;
   padding: 0;
   transition: width 0.3s ease;
-  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
   overflow-y: auto;
   display: flex;
   flex-direction: column;
+  flex-shrink: 0;
 }
 
 .sidebar.closed {
@@ -23,7 +26,7 @@
 
 .sidebarHeader {
   padding: 20px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid #3A2E26;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -31,17 +34,25 @@
 
 .sidebarHeader h2 {
   margin: 0;
-  font-size: 1.5rem;
+  font-size: 1.35rem;
+  color: #F5EFE6;
   white-space: nowrap;
 }
 
 .toggleBtn {
   background: none;
-  border: none;
-  color: white;
-  font-size: 1.5rem;
+  border: 1px solid #3A2E26;
+  border-radius: 6px;
+  color: #C8B9A6;
+  padding: 6px 10px;
+  font-size: 1rem;
   cursor: pointer;
   display: none;
+}
+
+.toggleBtn:hover {
+  color: #D99B52;
+  border-color: #D99B52;
 }
 
 .sidebar.closed .toggleBtn {
@@ -54,66 +65,85 @@
   }
 
   .sidebar {
-    position: absolute;
+    position: fixed;
     left: 0;
-    top: 0;
-    height: 100%;
-    z-index: 1000;
+    top: 76px;
+    height: calc(100vh - 76px);
+    z-index: 40;
   }
 
   .sidebar.closed {
-    width: 60px;
+    width: 64px;
   }
 }
 
 .nav {
   flex: 1;
-  padding: 20px 0;
+  padding: 16px 0;
 }
 
 .navItem {
   display: flex;
   align-items: center;
   padding: 12px 20px;
-  color: white;
+  color: #C8B9A6;
   text-decoration: none;
-  transition: background-color 0.3s ease;
-  border-left: 3px solid transparent;
-  gap: 15px;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  border-left: 2px solid transparent;
+  gap: 14px;
+  font-size: 0.925rem;
+  font-weight: 500;
 }
 
 .navItem:hover {
-  background-color: rgba(255, 255, 255, 0.1);
-  border-left-color: #3498db;
+  background-color: rgba(217, 155, 82, 0.08);
+  color: #F5EFE6;
+  border-left-color: rgba(217, 155, 82, 0.5);
+}
+
+.activeNavItem {
+  background-color: rgba(217, 155, 82, 0.15);
+  color: #F5EFE6;
+  border-left-color: #D99B52;
+  font-weight: 600;
+}
+
+.activeNavItem .icon {
+  color: #D99B52;
 }
 
 .icon {
-  font-size: 1.3rem;
-  min-width: 30px;
+  font-size: 1rem;
+  min-width: 24px;
   display: flex;
   align-items: center;
   justify-content: center;
+  color: #A89885;
 }
 
 .sidebarFooter {
-  padding: 20px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 16px 20px;
+  border-top: 1px solid #3A2E26;
 }
 
 .logoutBtn {
   width: 100%;
-  padding: 10px;
-  background-color: #e74c3c;
-  color: white;
+  padding: 10px 14px;
+  background-color: #C94A38;
+  color: #FFFFFF;
   border: none;
-  border-radius: 4px;
+  border-radius: 8px;
   cursor: pointer;
   font-size: 0.9rem;
-  transition: background-color 0.3s ease;
+  font-weight: 600;
+  transition: background-color 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .logoutBtn:hover {
-  background-color: #c0392b;
+  background-color: #DC2626;
 }
 
 /* Main Content */
@@ -121,62 +151,51 @@
   flex: 1;
   display: flex;
   flex-direction: column;
-  overflow: hidden;
+  overflow-x: hidden;
+  background-color: #120E0C;
 }
 
 .header {
-  background-color: white;
-  padding: 20px;
-  border-bottom: 1px solid #ddd;
+  background-color: #18120F;
+  padding: 18px 28px;
+  border-bottom: 1px solid #3A2E26;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
 }
 
 .header h1 {
   margin: 0;
-  font-size: 1.8rem;
-  color: #2c3e50;
+  font-size: 1.65rem;
+  color: #F5EFE6;
 }
 
 .userInfo {
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 0.95rem;
-  color: #666;
+  font-size: 0.9rem;
+  color: #C8B9A6;
+  font-weight: 500;
 }
 
 .content {
   flex: 1;
+  padding: 24px 28px;
   overflow-y: auto;
-  padding: 20px;
+  background-color: #120E0C;
 }
 
-/* Responsive */
 @media (max-width: 768px) {
-  .adminContainer {
-    flex-direction: column;
+  .mainContent {
+    margin-left: 64px;
   }
 
-  .sidebar {
-    width: 100%;
-    height: auto;
-    max-height: 60px;
+  .header {
+    padding: 14px 16px;
   }
 
-  .sidebar.open {
-    max-height: 400px;
-  }
-
-  .nav {
-    display: flex;
-    flex-wrap: wrap;
-  }
-
-  .navItem {
-    flex: 1;
-    min-width: 120px;
+  .content {
+    padding: 16px;
   }
 }

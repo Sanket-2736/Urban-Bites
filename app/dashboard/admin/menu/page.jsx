@@ -3,6 +3,15 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import {
+  faFolderOpen,
+  faUtensils,
+  faPlus,
+  faPenToSquare,
+  faTrash,
+  faClipboardList,
+} from '@fortawesome/free-solid-svg-icons';
 import styles from './menu.module.css';
 
 export default function MenuManagementPage() {
@@ -123,7 +132,7 @@ export default function MenuManagementPage() {
             setAvailabilityFilter('all');
           }}
         >
-          📂 Categories
+          <FontAwesomeIcon icon={faFolderOpen} /> Categories
         </button>
         <button
           className={`${styles.tab} ${activeTab === 'products' ? styles.active : ''}`}
@@ -131,7 +140,7 @@ export default function MenuManagementPage() {
             setActiveTab('products');
           }}
         >
-          🍔 Products
+          <FontAwesomeIcon icon={faUtensils} /> Products
         </button>
       </div>
 
@@ -143,7 +152,7 @@ export default function MenuManagementPage() {
           <div className={styles.sectionHeader}>
             <h2>Categories</h2>
             <Link href="/dashboard/admin/categories/new" className={styles.addButton}>
-              ➕ Add Category
+              <FontAwesomeIcon icon={faPlus} /> Add Category
             </Link>
           </div>
 
@@ -184,13 +193,13 @@ export default function MenuManagementPage() {
                       href={`/dashboard/admin/categories/${category._id}/edit`}
                       className={styles.editButton}
                     >
-                      ✏️ Edit
+                      <FontAwesomeIcon icon={faPenToSquare} /> Edit
                     </Link>
                     <button
                       onClick={() => handleDeleteCategory(category._id)}
                       className={styles.deleteButton}
                     >
-                      🗑️ Delete
+                      <FontAwesomeIcon icon={faTrash} /> Delete
                     </button>
                   </div>
                 </div>
@@ -206,7 +215,7 @@ export default function MenuManagementPage() {
           <div className={styles.sectionHeader}>
             <h2>Products</h2>
             <Link href="/dashboard/admin/products/new" className={styles.addButton}>
-              ➕ Add Product
+              <FontAwesomeIcon icon={faPlus} /> Add Product
             </Link>
           </div>
 
@@ -313,14 +322,16 @@ export default function MenuManagementPage() {
                         <Link
                           href={`/dashboard/admin/products/${product._id}/edit`}
                           className={styles.smallButton}
+                          aria-label="Edit product"
                         >
-                          ✏️
+                          <FontAwesomeIcon icon={faPenToSquare} />
                         </Link>
                         <button
                           onClick={() => handleDeleteProduct(product._id)}
                           className={styles.smallDeleteButton}
+                          aria-label="Delete product"
                         >
-                          🗑️
+                          <FontAwesomeIcon icon={faTrash} />
                         </button>
                       </td>
                     </tr>
@@ -337,16 +348,16 @@ export default function MenuManagementPage() {
         <h3>Quick Links</h3>
         <div className={styles.linkGrid}>
           <Link href="/dashboard/admin/categories/new" className={styles.quickLink}>
-            <span>➕</span> New Category
+            <span><FontAwesomeIcon icon={faPlus} /></span> New Category
           </Link>
           <Link href="/dashboard/admin/products/new" className={styles.quickLink}>
-            <span>➕</span> New Product
+            <span><FontAwesomeIcon icon={faPlus} /></span> New Product
           </Link>
           <Link href="/dashboard/admin/menu?tab=products" className={styles.quickLink}>
-            <span>📋</span> All Products
+            <span><FontAwesomeIcon icon={faClipboardList} /></span> All Products
           </Link>
           <Link href="/dashboard/admin/menu?tab=categories" className={styles.quickLink}>
-            <span>📂</span> All Categories
+            <span><FontAwesomeIcon icon={faFolderOpen} /></span> All Categories
           </Link>
         </div>
       </div>

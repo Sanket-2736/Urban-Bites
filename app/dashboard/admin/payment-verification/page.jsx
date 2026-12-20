@@ -1,6 +1,8 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faXmark, faCircleCheck, faCircleXmark } from '@fortawesome/free-solid-svg-icons';
 import styles from './paymentVerification.module.css';
 
 export default function PaymentVerificationPage() {
@@ -229,8 +231,9 @@ export default function PaymentVerificationPage() {
               <button
                 onClick={() => setSelectedOrder(null)}
                 className={styles.closeBtn}
+                aria-label="Close modal"
               >
-                ✕
+                <FontAwesomeIcon icon={faXmark} />
               </button>
             </div>
 
@@ -292,14 +295,26 @@ export default function PaymentVerificationPage() {
                         disabled={verifying}
                         className={styles.rejectBtn}
                       >
-                        {verifying ? 'Processing...' : '❌ Reject Payment'}
+                        {verifying ? (
+                          'Processing...'
+                        ) : (
+                          <>
+                            <FontAwesomeIcon icon={faCircleXmark} /> Reject Payment
+                          </>
+                        )}
                       </button>
                       <button
                         onClick={() => handleVerifyPayment('VERIFIED')}
                         disabled={verifying}
                         className={styles.verifyBtn}
                       >
-                        {verifying ? 'Processing...' : '✓ Verify Payment'}
+                        {verifying ? (
+                          'Processing...'
+                        ) : (
+                          <>
+                            <FontAwesomeIcon icon={faCircleCheck} /> Verify Payment
+                          </>
+                        )}
                       </button>
                     </div>
                   </div>

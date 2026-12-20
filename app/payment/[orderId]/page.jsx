@@ -3,6 +3,14 @@
 import { useState, useEffect } from 'react';
 import { useRouter, useParams } from 'next/navigation';
 import Link from 'next/link';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import {
+  faSpinner,
+  faCircleCheck,
+  faCircleExclamation,
+  faCloudArrowUp,
+  faQrcode,
+} from '@fortawesome/free-solid-svg-icons';
 
 export const dynamic = 'force-dynamic';
 
@@ -27,8 +35,8 @@ export default function PaymentPage() {
   const fetchData = async () => {
     try {
       const [orderRes, settingsRes] = await Promise.all([
-        fetch(`/api/orders/${orderId}`),
-        fetch('/api/payment/settings'),
+        fetch(`/api/orders/${orderId}`, { cache: 'no-store' }),
+        fetch('/api/payment/settings', { cache: 'no-store' }),
       ]);
 
       if (!orderRes.ok) {
@@ -49,7 +57,6 @@ export default function PaymentPage() {
       setOrder(orderData.order);
       setPaymentSettings(settingsData.settings);
 
-      // Check if payment already submitted
       if (orderData.order.paymentStatus !== 'PENDING') {
         setSubmitted(true);
       }
@@ -66,14 +73,12 @@ export default function PaymentPage() {
     const file = e.target.files?.[0];
     if (!file) return;
 
-    // Validate file type
     const allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
     if (!allowedTypes.includes(file.type)) {
       setError('Invalid file type. Only JPG, PNG, and WebP are allowed.');
       return;
     }
 
-    // Validate file size (5MB max)
     if (file.size > 5000000) {
       setError('File size exceeds 5MB limit.');
       return;
@@ -102,7 +107,6 @@ export default function PaymentPage() {
 
       const xhr = new XMLHttpRequest();
 
-      // Track upload progress
       xhr.upload.addEventListener('progress', (e) => {
         if (e.lengthComputable) {
           const percentComplete = (e.loaded / e.total) * 100;
@@ -112,12 +116,9 @@ export default function PaymentPage() {
 
       xhr.addEventListener('load', async () => {
         if (xhr.status === 200) {
-          const response = JSON.parse(xhr.responseText);
           setSubmitted(true);
           setSelectedFile(null);
           setUploadProgress(0);
-          
-          // Refresh order data
           fetchData();
         } else {
           const response = JSON.parse(xhr.responseText);
@@ -141,179 +142,138 @@ export default function PaymentPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-50">
-        <div className="text-center">
-          <div className="inline-block animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-blue-500"></div>
-          <p className="mt-2 text-gray-600">Loading payment details...</p>
+      <main className="min-h-screen flex items-center justify-center bg-[#120E0C] pt-24">
+        <div className="text-center space-y-3">
+          <FontAwesomeIcon icon={faSpinner} spin className="w-8 h-8 text-[#D99B52]" />
+          <p className="text-sm text-[#C8B9A6]">Loading payment details...</p>
         </div>
-      </div>
+      </main>
     );
   }
 
   if (!order || !paymentSettings) {
     return (
-      <div className="min-h-screen bg-gray-50">
-        <nav className="bg-white shadow-sm">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-            <Link href="/" className="text-2xl font-bold text-gray-900">
-              Urban Bites
-            </Link>
-          </div>
-        </nav>
-
-        <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-          <div className="bg-white rounded-lg shadow p-8 text-center">
-            <p className="text-red-600 mb-4">{error || 'Payment details not found'}</p>
-            <Link href="/orders" className="inline-block bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700">
-              Back to Orders
-            </Link>
-          </div>
-        </main>
-      </div>
+      <main className="min-h-screen bg-[#120E0C] text-[#F5EFE6] pt-28 pb-20 px-4">
+        <div className="max-w-lg mx-auto rounded-2xl bg-[#1C1613] border border-[#3A2E26] p-10 text-center space-y-4">
+          <FontAwesomeIcon icon={faCircleExclamation} className="w-8 h-8 text-red-400" />
+          <p className="text-red-200">{error || 'Payment details not found'}</p>
+          <Link
+            href="/orders"
+            className="inline-flex items-center gap-2 bg-[#D99B52] text-[#120E0C] px-6 py-2.5 rounded-xl font-semibold text-sm hover:bg-[#E8B77A]"
+          >
+            Back to Orders
+          </Link>
+        </div>
+      </main>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Navigation */}
-      <nav className="bg-white shadow-sm">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-          <Link href="/" className="text-2xl font-bold text-gray-900">
-            Urban Bites
-          </Link>
+    <main className="min-h-screen bg-[#120E0C] text-[#F5EFE6] pt-28 pb-20">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="pb-6 mb-8 border-b border-[#3A2E26]">
+          <span className="eyebrow mb-2">
+            <FontAwesomeIcon icon={faQrcode} className="w-3 h-3" />
+            UPI Payment
+          </span>
+          <h1 className="font-display text-4xl font-bold text-[#F5EFE6]">Payment</h1>
         </div>
-      </nav>
-
-      {/* Main Content */}
-      <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <h1 className="text-3xl font-bold text-gray-900 mb-8">Payment</h1>
 
         {error && (
-          <div className="mb-6 p-4 bg-red-50 border border-red-200 text-red-700 rounded-lg">
-            {error}
+          <div className="mb-6 flex items-center gap-3 p-4 rounded-xl bg-[#2C1717] border border-red-500/40 text-red-200 text-sm">
+            <FontAwesomeIcon icon={faCircleExclamation} className="w-4 h-4 text-red-400 shrink-0" />
+            <span>{error}</span>
           </div>
         )}
 
         {submitted ? (
-          // Payment Submitted Confirmation
-          <div className="bg-white rounded-lg shadow p-8 text-center mb-8">
-            <div className="mb-4">
-              <div className="inline-flex items-center justify-center h-16 w-16 rounded-full bg-blue-100">
-                <svg
-                  className="h-8 w-8 text-blue-600"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M5 13l4 4L19 7"
-                  />
-                </svg>
-              </div>
+          <div className="glass-panel rounded-2xl p-8 sm:p-10 text-center space-y-5">
+            <div className="w-16 h-16 mx-auto rounded-full bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center text-emerald-400">
+              <FontAwesomeIcon icon={faCircleCheck} className="w-8 h-8" />
             </div>
-
-            <h2 className="text-2xl font-bold text-gray-900 mb-2">
-              Payment Submitted!
+            <h2 className="font-display text-3xl font-bold text-[#F5EFE6]">
+              Payment Submitted
             </h2>
-
-            <p className="text-gray-600 mb-4">
+            <p className="text-sm text-[#C8B9A6] max-w-md mx-auto">
               Thank you for your payment. Your screenshot has been submitted for verification.
             </p>
-
-            <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6">
-              <p className="text-sm text-gray-600 mb-2">
-                <strong>Order ID:</strong> {order.orderId}
+            <div className="bg-[#120E0C]/80 border border-[#3A2E26] rounded-xl p-4 max-w-sm mx-auto text-sm space-y-1 font-mono">
+              <p>
+                <span className="text-[#9D8B7E]">Order ID:</span>{' '}
+                <strong className="text-[#F5EFE6]">{order.orderId}</strong>
               </p>
-              <p className="text-sm text-gray-600">
-                <strong>Amount:</strong> ₹{order.finalAmount}
-              </p>
-            </div>
-
-            <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4 mb-6">
-              <p className="text-sm text-yellow-800">
-                <strong>Verification Pending:</strong> Your order will be confirmed once the cafe owner verifies your payment.
+              <p>
+                <span className="text-[#9D8B7E]">Amount:</span>{' '}
+                <strong className="text-[#D99B52]">₹{order.finalAmount}</strong>
               </p>
             </div>
-
-            <div className="space-y-3">
+            <div className="bg-[#2A2012] border border-[#D99B52]/35 rounded-xl p-4 max-w-md mx-auto text-xs text-[#E8B77A]">
+              <strong>Verification Pending:</strong> Your order will be confirmed once the cafe verifies your payment.
+            </div>
+            <div className="flex flex-col sm:flex-row gap-3 justify-center pt-2">
               <Link
                 href="/orders"
-                className="block bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 font-medium"
+                className="bg-[#D99B52] text-[#120E0C] px-6 py-3 rounded-xl hover:bg-[#E8B77A] font-semibold text-sm"
               >
                 View Order History
               </Link>
               <Link
                 href="/menu"
-                className="block border border-gray-300 text-gray-700 py-2 rounded-lg hover:bg-gray-50 font-medium"
+                className="border border-[#3A2E26] text-[#F5EFE6] px-6 py-3 rounded-xl hover:border-[#D99B52] hover:text-[#D99B52] font-medium text-sm"
               >
                 Continue Shopping
               </Link>
             </div>
           </div>
         ) : (
-          // Payment Form
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            {/* Left Column - Instructions */}
-            <div className="lg:col-span-2">
-              <div className="bg-white rounded-lg shadow p-6 mb-8">
-                <h2 className="text-xl font-bold text-gray-900 mb-4">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div className="lg:col-span-2 space-y-6">
+              <div className="glass-panel rounded-2xl p-6 space-y-4">
+                <h2 className="font-display text-2xl font-bold text-[#F5EFE6]">
                   Payment Instructions
                 </h2>
-
-                <div className="space-y-4 text-gray-700">
-                  <div className="flex gap-4">
-                    <div className="flex-shrink-0 font-bold text-blue-600">1.</div>
-                    <div>
-                      <p className="font-medium">Scan the QR Code</p>
-                      <p className="text-sm text-gray-600">
-                        Use Google Pay, PhonePe, Paytm, or any UPI app to scan the QR code.
-                      </p>
+                <div className="space-y-3 text-sm">
+                  {[
+                    {
+                      num: '1',
+                      title: 'Scan the QR Code',
+                      desc: 'Use Google Pay, PhonePe, Paytm, or any UPI app to scan the QR code.',
+                    },
+                    {
+                      num: '2',
+                      title: 'Enter Amount',
+                      desc: `Enter ₹${order.finalAmount} when prompted.`,
+                    },
+                    {
+                      num: '3',
+                      title: 'Complete Payment',
+                      desc: 'Enter your UPI PIN to complete the payment.',
+                    },
+                    {
+                      num: '4',
+                      title: 'Upload Screenshot',
+                      desc: 'Take a screenshot of the confirmation and upload it below.',
+                    },
+                  ].map((step) => (
+                    <div key={step.num} className="flex gap-3.5">
+                      <span className="w-7 h-7 rounded-full bg-[#D99B52]/15 border border-[#D99B52]/40 font-mono text-xs font-bold text-[#D99B52] flex items-center justify-center shrink-0">
+                        {step.num}
+                      </span>
+                      <div>
+                        <p className="font-semibold text-[#F5EFE6]">{step.title}</p>
+                        <p className="text-[#C8B9A6] text-xs mt-0.5">{step.desc}</p>
+                      </div>
                     </div>
-                  </div>
-
-                  <div className="flex gap-4">
-                    <div className="flex-shrink-0 font-bold text-blue-600">2.</div>
-                    <div>
-                      <p className="font-medium">Enter Amount</p>
-                      <p className="text-sm text-gray-600">
-                        Enter the amount ₹{order.finalAmount} when prompted.
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="flex gap-4">
-                    <div className="flex-shrink-0 font-bold text-blue-600">3.</div>
-                    <div>
-                      <p className="font-medium">Complete Payment</p>
-                      <p className="text-sm text-gray-600">
-                        Enter your UPI PIN to complete the payment.
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="flex gap-4">
-                    <div className="flex-shrink-0 font-bold text-blue-600">4.</div>
-                    <div>
-                      <p className="font-medium">Upload Screenshot</p>
-                      <p className="text-sm text-gray-600">
-                        Take a screenshot of the payment confirmation and upload it below.
-                      </p>
-                    </div>
-                  </div>
+                  ))}
                 </div>
               </div>
 
-              {/* Upload Section */}
-              <div className="bg-white rounded-lg shadow p-6">
-                <h2 className="text-xl font-bold text-gray-900 mb-4">
+              <div className="glass-panel rounded-2xl p-6 space-y-4">
+                <h2 className="font-display text-2xl font-bold text-[#F5EFE6]">
                   Upload Payment Screenshot
                 </h2>
-
                 <form onSubmit={handleUploadScreenshot} className="space-y-4">
-                  <div className="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center">
+                  <div className="border-2 border-dashed border-[#3A2E26] hover:border-[#D99B52]/60 rounded-xl p-8 text-center transition-colors bg-[#120E0C]/50">
                     <input
                       type="file"
                       accept="image/jpeg,image/png,image/webp"
@@ -322,41 +282,24 @@ export default function PaymentPage() {
                       className="hidden"
                       id="screenshot-input"
                     />
-
-                    <label
-                      htmlFor="screenshot-input"
-                      className="cursor-pointer"
-                    >
-                      <div className="text-center">
-                        <svg
-                          className="mx-auto h-12 w-12 text-gray-400"
-                          stroke="currentColor"
-                          fill="none"
-                          viewBox="0 0 48 48"
-                        >
-                          <path
-                            d="M28 8H12a4 4 0 00-4 4v20a4 4 0 004 4h24a4 4 0 004-4V20m-18-8v16m-6-6l6 6 6-6"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          />
-                        </svg>
-                        <p className="mt-2 text-sm text-gray-600">
-                          {selectedFile
-                            ? `Selected: ${selectedFile.name}`
-                            : 'Click to select or drag and drop'}
-                        </p>
-                        <p className="text-xs text-gray-500 mt-1">
-                          JPG, PNG or WebP up to 5MB
-                        </p>
-                      </div>
+                    <label htmlFor="screenshot-input" className="cursor-pointer block space-y-2">
+                      <FontAwesomeIcon
+                        icon={faCloudArrowUp}
+                        className="w-10 h-10 text-[#D99B52] mx-auto"
+                      />
+                      <p className="text-sm text-[#F5EFE6] font-medium">
+                        {selectedFile
+                          ? `Selected: ${selectedFile.name}`
+                          : 'Click to select a payment screenshot'}
+                      </p>
+                      <p className="text-xs text-[#9D8B7E]">JPG, PNG or WebP up to 5MB</p>
                     </label>
                   </div>
 
                   {uploading && (
-                    <div className="w-full bg-gray-200 rounded-full h-2">
+                    <div className="w-full bg-[#261E1A] rounded-full h-2 overflow-hidden">
                       <div
-                        className="bg-blue-600 h-2 rounded-full transition-all duration-300"
+                        className="bg-[#D99B52] h-2 rounded-full transition-all duration-300"
                         style={{ width: `${uploadProgress}%` }}
                       />
                     </div>
@@ -365,87 +308,68 @@ export default function PaymentPage() {
                   <button
                     type="submit"
                     disabled={!selectedFile || uploading}
-                    className="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 font-medium disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="w-full inline-flex items-center justify-center gap-2 bg-[#D99B52] text-[#120E0C] py-3 rounded-xl hover:bg-[#E8B77A] font-semibold text-sm disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                   >
-                    {uploading ? `Uploading... ${Math.round(uploadProgress)}%` : 'Upload Screenshot'}
+                    <FontAwesomeIcon
+                      icon={uploading ? faSpinner : faCloudArrowUp}
+                      spin={uploading}
+                      className="w-4 h-4"
+                    />
+                    <span>
+                      {uploading ? `Uploading... ${Math.round(uploadProgress)}%` : 'Upload Screenshot'}
+                    </span>
                   </button>
                 </form>
               </div>
             </div>
 
-            {/* Right Column - QR Code & Order Details */}
-            <div>
-              {/* QR Code */}
-              <div className="bg-white rounded-lg shadow p-6 mb-6">
-                <h3 className="text-lg font-bold text-gray-900 mb-4 text-center">
-                  Scan to Pay
-                </h3>
-
-                <div className="bg-gray-100 rounded-lg p-4 flex items-center justify-center">
-                  <img
-                    src="/qr.png"
-                    alt="Payment QR Code"
-                    className="w-full max-w-xs"
-                  />
+            <div className="space-y-6">
+              <div className="glass-panel rounded-2xl p-6 text-center space-y-4">
+                <h3 className="font-display text-xl font-bold text-[#F5EFE6]">Scan to Pay</h3>
+                <div className="bg-white rounded-xl p-3 flex items-center justify-center">
+                  <img src="/qr.png" alt="Payment QR Code" className="w-full max-w-[220px]" />
                 </div>
-
-                <div className="mt-4 text-center">
-                  <p className="text-sm text-gray-600 mb-2">
-                    <strong>UPI ID:</strong>
+                <div className="space-y-1">
+                  <p className="font-mono text-[10px] uppercase tracking-wider text-[#9D8B7E]">
+                    UPI ID
                   </p>
-                  <p className="text-lg font-mono font-bold text-gray-900 break-all">
+                  <p className="font-mono text-sm font-bold text-[#D99B52] break-all">
                     {paymentSettings.upiId}
                   </p>
-                  <p className="text-sm text-gray-600 mt-2">
+                  <p className="text-xs text-[#C8B9A6]">
                     {paymentSettings.paymentDisplayName}
                   </p>
                 </div>
               </div>
 
-              {/* Order Details */}
-              <div className="bg-white rounded-lg shadow p-6">
-                <h3 className="text-lg font-bold text-gray-900 mb-4">
-                  Order Details
-                </h3>
-
-                <div className="space-y-3">
-                  <div className="flex justify-between">
-                    <span className="text-gray-600">Order ID</span>
-                    <span className="font-mono font-bold text-sm">
-                      {order.orderId}
-                    </span>
-                  </div>
-
-                  <div className="border-t pt-3 flex justify-between">
-                    <span className="text-gray-600">Amount</span>
-                    <span className="text-xl font-bold text-blue-600">
-                      ₹{order.finalAmount}
-                    </span>
-                  </div>
-
-                  <div className="border-t pt-3">
-                    <p className="text-sm text-gray-600 mb-2">
-                      <strong>Items</strong>
+              <div className="glass-panel rounded-2xl p-6 space-y-3 text-sm">
+                <h3 className="font-display text-xl font-bold text-[#F5EFE6]">Order Details</h3>
+                <div className="flex justify-between">
+                  <span className="text-[#9D8B7E]">Order ID</span>
+                  <span className="font-mono font-semibold text-[#F5EFE6]">{order.orderId}</span>
+                </div>
+                <div className="border-t border-[#3A2E26] pt-3 flex justify-between items-baseline">
+                  <span className="text-[#9D8B7E]">Amount</span>
+                  <span className="font-mono tabular-nums text-xl font-bold text-[#D99B52]">
+                    ₹{order.finalAmount}
+                  </span>
+                </div>
+                <div className="border-t border-[#3A2E26] pt-3 space-y-1 text-xs text-[#C8B9A6]">
+                  <p className="font-mono uppercase tracking-wider text-[#9D8B7E] mb-1.5">Items</p>
+                  {order.items.slice(0, 3).map((item, idx) => (
+                    <p key={idx}>
+                      {item.productName} × {item.quantity}
                     </p>
-                    <div className="space-y-1 text-sm">
-                      {order.items.slice(0, 3).map((item, idx) => (
-                        <p key={idx} className="text-gray-700">
-                          {item.productName} × {item.quantity}
-                        </p>
-                      ))}
-                      {order.items.length > 3 && (
-                        <p className="text-gray-600">
-                          +{order.items.length - 3} more
-                        </p>
-                      )}
-                    </div>
-                  </div>
+                  ))}
+                  {order.items.length > 3 && (
+                    <p className="text-[#9D8B7E]">+{order.items.length - 3} more</p>
+                  )}
                 </div>
               </div>
             </div>
           </div>
         )}
-      </main>
-    </div>
+      </div>
+    </main>
   );
 }

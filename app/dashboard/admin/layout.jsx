@@ -2,13 +2,26 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { useRouter, usePathname } from 'next/navigation';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import {
+  faChartColumn,
+  faBox,
+  faCreditCard,
+  faUsers,
+  faUtensils,
+  faGear,
+  faChartLine,
+  faBars,
+  faRightFromBracket,
+} from '@fortawesome/free-solid-svg-icons';
 import styles from './admin.module.css';
 
 export default function AdminLayout({ children }) {
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [user, setUser] = useState(null);
   const router = useRouter();
+  const pathname = usePathname();
 
   useEffect(() => {
     // Fetch current user to verify admin access
@@ -37,17 +50,17 @@ export default function AdminLayout({ children }) {
   }
 
   const menuItems = [
-    { label: 'Dashboard', href: '/dashboard/admin', icon: '📊' },
-    { label: 'Orders', href: '/dashboard/admin/orders', icon: '📦' },
-    { label: 'Payment Verification', href: '/dashboard/admin/payment-verification', icon: '💳' },
-    { label: 'Customers', href: '/dashboard/admin/customers', icon: '👥' },
-    { label: 'Menu Management', href: '/dashboard/admin/menu', icon: '🍔' },
-    { label: 'Cafe Settings', href: '/dashboard/admin/settings', icon: '⚙️' },
-    { label: 'Reports', href: '/dashboard/admin/reports', icon: '📈' },
+    { label: 'Dashboard', href: '/dashboard/admin', icon: faChartColumn },
+    { label: 'Orders', href: '/dashboard/admin/orders', icon: faBox },
+    { label: 'Payment Verification', href: '/dashboard/admin/payment-verification', icon: faCreditCard },
+    { label: 'Customers', href: '/dashboard/admin/customers', icon: faUsers },
+    { label: 'Menu Management', href: '/dashboard/admin/menu', icon: faUtensils },
+    { label: 'Cafe Settings', href: '/dashboard/admin/settings', icon: faGear },
+    { label: 'Reports', href: '/dashboard/admin/reports', icon: faChartLine },
   ];
 
   return (
-    <div className={styles.adminContainer}>
+    <div className={`${styles.adminContainer} admin-shell`}>
       {/* Sidebar */}
       <aside className={`${styles.sidebar} ${sidebarOpen ? styles.open : styles.closed}`}>
         <div className={styles.sidebarHeader}>
@@ -55,18 +68,32 @@ export default function AdminLayout({ children }) {
           <button
             className={styles.toggleBtn}
             onClick={() => setSidebarOpen(!sidebarOpen)}
+            aria-label="Toggle sidebar"
           >
-            ☰
+            <FontAwesomeIcon icon={faBars} />
           </button>
         </div>
 
         <nav className={styles.nav}>
-          {menuItems.map((item) => (
-            <Link key={item.href} href={item.href} className={styles.navItem}>
-              <span className={styles.icon}>{item.icon}</span>
-              {sidebarOpen && <span>{item.label}</span>}
-            </Link>
-          ))}
+          {menuItems.map((item) => {
+            const isActive =
+              item.href === '/dashboard/admin'
+                ? pathname === '/dashboard/admin'
+                : pathname?.startsWith(item.href);
+
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`${styles.navItem} ${isActive ? styles.activeNavItem : ''}`}
+              >
+                <span className={styles.icon}>
+                  <FontAwesomeIcon icon={item.icon} />
+                </span>
+                {sidebarOpen && <span>{item.label}</span>}
+              </Link>
+            );
+          })}
         </nav>
 
         <div className={styles.sidebarFooter}>
@@ -77,7 +104,8 @@ export default function AdminLayout({ children }) {
             }}
             className={styles.logoutBtn}
           >
-            {sidebarOpen ? '🚪 Logout' : '🚪'}
+            <FontAwesomeIcon icon={faRightFromBracket} />
+            {sidebarOpen && <span style={{ marginLeft: '8px' }}>Logout</span>}
           </button>
         </div>
       </aside>

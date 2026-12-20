@@ -3,6 +3,13 @@
 import { useState, useEffect } from 'react';
 import { useRouter, useParams } from 'next/navigation';
 import Link from 'next/link';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import {
+  faSpinner,
+  faCircleCheck,
+  faCircleExclamation,
+  faArrowRight,
+} from '@fortawesome/free-solid-svg-icons';
 
 export const dynamic = 'force-dynamic';
 
@@ -21,7 +28,7 @@ export default function OrderSuccessPage() {
 
   const fetchOrder = async () => {
     try {
-      const response = await fetch(`/api/orders/${orderId}`);
+      const response = await fetch(`/api/orders/${orderId}`, { cache: 'no-store' });
 
       if (!response.ok) {
         if (response.status === 401) {
@@ -43,115 +50,87 @@ export default function OrderSuccessPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-50">
-        <div className="text-center">
-          <div className="inline-block animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-blue-500"></div>
-          <p className="mt-2 text-gray-600">Loading order...</p>
+      <main className="min-h-screen flex items-center justify-center bg-[#120E0C] pt-24">
+        <div className="text-center space-y-3">
+          <FontAwesomeIcon icon={faSpinner} spin className="w-8 h-8 text-[#D99B52]" />
+          <p className="text-sm text-[#C8B9A6]">Loading order...</p>
         </div>
-      </div>
+      </main>
     );
   }
 
   if (error || !order) {
     return (
-      <div className="min-h-screen bg-gray-50">
-        <nav className="bg-white shadow-sm">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-            <Link href="/" className="text-2xl font-bold text-gray-900">
-              Urban Bites
-            </Link>
-          </div>
-        </nav>
-
-        <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-          <div className="bg-white rounded-lg shadow p-8 text-center">
-            <p className="text-red-600 mb-4">{error || 'Order not found'}</p>
-            <Link href="/menu" className="inline-block bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700">
-              Continue Shopping
-            </Link>
-          </div>
-        </main>
-      </div>
+      <main className="min-h-screen bg-[#120E0C] text-[#F5EFE6] pt-28 pb-20 px-4">
+        <div className="max-w-lg mx-auto rounded-2xl bg-[#1C1613] border border-[#3A2E26] p-10 text-center space-y-4">
+          <FontAwesomeIcon icon={faCircleExclamation} className="w-8 h-8 text-red-400" />
+          <p className="text-red-200">{error || 'Order not found'}</p>
+          <Link
+            href="/menu"
+            className="inline-flex items-center gap-2 bg-[#D99B52] text-[#120E0C] px-6 py-2.5 rounded-xl font-semibold text-sm hover:bg-[#E8B77A]"
+          >
+            Continue Shopping
+          </Link>
+        </div>
+      </main>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Navigation */}
-      <nav className="bg-white shadow-sm">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-          <Link href="/" className="text-2xl font-bold text-gray-900">
-            Urban Bites
-          </Link>
-        </div>
-      </nav>
-
-      {/* Main Content */}
-      <main className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        {/* Success Message */}
-        <div className="bg-white rounded-lg shadow p-8 text-center mb-8">
-          <div className="mb-4">
-            <div className="inline-flex items-center justify-center h-16 w-16 rounded-full bg-green-100">
-              <svg
-                className="h-8 w-8 text-green-600"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M5 13l4 4L19 7"
-                />
-              </svg>
-            </div>
+    <main className="min-h-screen bg-[#120E0C] text-[#F5EFE6] pt-28 pb-20">
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        {/* Success Banner */}
+        <div className="glass-panel rounded-2xl p-8 sm:p-10 text-center space-y-4">
+          <div className="w-16 h-16 mx-auto rounded-full bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center text-emerald-400">
+            <FontAwesomeIcon icon={faCircleCheck} className="w-8 h-8" />
           </div>
-
-          <h1 className="text-3xl font-bold text-gray-900 mb-2">
-            Order Placed Successfully!
+          <h1 className="font-display text-3xl sm:text-4xl font-bold text-[#F5EFE6]">
+            Order Placed Successfully
           </h1>
-
-          <p className="text-gray-600 mb-4">
-            Thank you for your order. Your food will be ready soon.
+          <p className="text-[#C8B9A6] text-sm">
+            Thank you for your order. Your freshly crafted bites and coffee will be prepared soon.
           </p>
-
-          <p className="text-2xl font-bold text-blue-600">
+          <p className="font-mono text-lg sm:text-xl font-bold text-[#D99B52]">
             Order ID: {order.orderId}
           </p>
         </div>
 
-        {/* Order Details */}
-        <div className="bg-white rounded-lg shadow p-8 mb-8">
-          <h2 className="text-2xl font-bold text-gray-900 mb-6">Order Details</h2>
+        {/* Details */}
+        <div className="glass-panel rounded-2xl p-6 sm:p-8 space-y-6">
+          <h2 className="font-display text-2xl font-bold text-[#F5EFE6]">Order Details</h2>
 
-          <div className="grid grid-cols-2 gap-6 mb-8">
+          <div className="grid grid-cols-2 gap-5 text-sm">
             <div>
-              <p className="text-sm text-gray-600">Order Type</p>
-              <p className="text-lg font-semibold text-gray-900">
+              <p className="font-mono text-[10px] uppercase tracking-wider text-[#9D8B7E]">
+                Order Type
+              </p>
+              <p className="font-semibold text-[#F5EFE6] mt-0.5">
                 {order.orderType === 'DINE_IN' ? 'Dine In' : 'Takeaway'}
               </p>
             </div>
-
             {order.orderType === 'DINE_IN' && (
               <div>
-                <p className="text-sm text-gray-600">Table Number</p>
-                <p className="text-lg font-semibold text-gray-900">
+                <p className="font-mono text-[10px] uppercase tracking-wider text-[#9D8B7E]">
+                  Table Number
+                </p>
+                <p className="font-mono font-semibold text-[#F5EFE6] mt-0.5">
                   {order.tableNumber}
                 </p>
               </div>
             )}
-
             <div>
-              <p className="text-sm text-gray-600">Order Time</p>
-              <p className="text-lg font-semibold text-gray-900">
+              <p className="font-mono text-[10px] uppercase tracking-wider text-[#9D8B7E]">
+                Order Time
+              </p>
+              <p className="font-mono text-xs text-[#C8B9A6] mt-0.5">
                 {new Date(order.createdAt).toLocaleString()}
               </p>
             </div>
-
             <div>
-              <p className="text-sm text-gray-600">Status</p>
-              <p className="text-lg font-semibold text-orange-600">
+              <p className="font-mono text-[10px] uppercase tracking-wider text-[#9D8B7E]">
+                Status
+              </p>
+              <p className="font-mono font-semibold text-[#E8B77A] mt-0.5">
                 {order.orderStatus === 'PAYMENT_PENDING'
                   ? 'Waiting for Payment'
                   : order.orderStatus}
@@ -159,81 +138,83 @@ export default function OrderSuccessPage() {
             </div>
           </div>
 
-          {/* Items */}
-          <div className="mb-8">
-            <h3 className="text-lg font-semibold text-gray-900 mb-4">Items</h3>
-            <div className="space-y-3">
-              {order.items.map((item, index) => (
-                <div
-                  key={index}
-                  className="flex justify-between p-3 bg-gray-50 rounded-lg"
-                >
-                  <div>
-                    <p className="font-medium text-gray-900">{item.productName}</p>
-                    {item.selectedVariant && (
-                      <p className="text-sm text-gray-600">
-                        {item.selectedVariant.name}
-                      </p>
-                    )}
-                    <p className="text-sm text-gray-600">Qty: {item.quantity}</p>
-                  </div>
-                  <div className="text-right">
-                    <p className="font-semibold text-gray-900">
-                      ₹{item.itemTotal}
+          <div className="space-y-2.5 pt-4 border-t border-[#3A2E26]">
+            <h3 className="font-mono text-xs uppercase tracking-wider text-[#D99B52] mb-2">
+              Items
+            </h3>
+            {order.items.map((item, index) => (
+              <div
+                key={index}
+                className="flex justify-between p-3.5 bg-[#120E0C]/70 border border-[#3A2E26] rounded-xl text-sm"
+              >
+                <div>
+                  <p className="font-medium text-[#F5EFE6]">{item.productName}</p>
+                  {item.selectedVariant && (
+                    <p className="text-xs font-mono text-[#D99B52]">
+                      {item.selectedVariant.name}
                     </p>
-                    <p className="text-xs text-gray-600">
-                      ₹{item.pricePerItem} each
-                    </p>
-                  </div>
+                  )}
+                  <p className="text-xs text-[#9D8B7E] font-mono">Qty: {item.quantity}</p>
                 </div>
-              ))}
-            </div>
+                <div className="text-right">
+                  <p className="font-mono tabular-nums font-semibold text-[#F5EFE6]">
+                    ₹{item.itemTotal}
+                  </p>
+                  <p className="text-xs text-[#9D8B7E] font-mono">
+                    ₹{item.pricePerItem} each
+                  </p>
+                </div>
+              </div>
+            ))}
           </div>
 
-          {/* Totals */}
-          <div className="border-t pt-4">
-            <div className="flex justify-between mb-2">
-              <span className="text-gray-600">Subtotal</span>
-              <span className="font-semibold">₹{order.subtotal}</span>
+          <div className="border-t border-[#3A2E26] pt-4 space-y-2">
+            <div className="flex justify-between text-sm">
+              <span className="text-[#C8B9A6]">Subtotal</span>
+              <span className="font-mono tabular-nums font-semibold text-[#F5EFE6]">
+                ₹{order.subtotal}
+              </span>
             </div>
             <div className="flex justify-between text-lg font-bold">
-              <span className="text-gray-900">Total Amount</span>
-              <span className="text-blue-600">₹{order.finalAmount}</span>
+              <span className="text-[#F5EFE6]">Total Amount</span>
+              <span className="font-mono tabular-nums text-[#D99B52]">
+                ₹{order.finalAmount}
+              </span>
             </div>
           </div>
 
-          {/* Special Instructions */}
           {order.specialInstructions && (
-            <div className="mt-6 p-4 bg-blue-50 rounded-lg border border-blue-200">
-              <p className="text-sm text-blue-900">
-                <strong>Special Instructions:</strong> {order.specialInstructions}
-              </p>
+            <div className="p-4 rounded-xl bg-[#120E0C] border border-[#D99B52]/35 text-sm text-[#C8B9A6]">
+              <strong className="text-[#E8B77A]">Special Instructions:</strong>{' '}
+              {order.specialInstructions}
             </div>
           )}
         </div>
 
-        {/* Action Buttons */}
         <div className="space-y-3">
           <Link
             href={`/payment/${order._id}`}
-            className="block text-center bg-green-600 text-white py-3 rounded-lg hover:bg-green-700 font-medium text-lg"
+            className="w-full inline-flex items-center justify-center gap-2 bg-[#D99B52] text-[#120E0C] py-3.5 rounded-xl hover:bg-[#E8B77A] font-semibold text-base transition-colors"
           >
-            Proceed to Payment
+            <span>Proceed to Payment</span>
+            <FontAwesomeIcon icon={faArrowRight} className="w-4 h-4" />
           </Link>
-          <Link
-            href="/dashboard/customer"
-            className="block text-center bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 font-medium"
-          >
-            View All Orders
-          </Link>
-          <Link
-            href="/menu"
-            className="block text-center border border-gray-300 text-gray-700 py-3 rounded-lg hover:bg-gray-50 font-medium"
-          >
-            Continue Shopping
-          </Link>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <Link
+              href="/orders"
+              className="text-center border border-[#3A2E26] text-[#F5EFE6] py-3 rounded-xl hover:border-[#D99B52] hover:text-[#D99B52] font-medium text-sm transition-colors"
+            >
+              View All Orders
+            </Link>
+            <Link
+              href="/menu"
+              className="text-center border border-[#3A2E26] text-[#C8B9A6] py-3 rounded-xl hover:border-[#D99B52] hover:text-[#F5EFE6] font-medium text-sm transition-colors"
+            >
+              Continue Shopping
+            </Link>
+          </div>
         </div>
-      </main>
-    </div>
+      </div>
+    </main>
   );
 }

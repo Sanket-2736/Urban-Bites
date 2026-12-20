@@ -1,0 +1,288 @@
+.contact {
+  margin-top: 70px;
+}
+
+/* Hero */
+.hero {
+  padding: 100px 20px;
+  background: linear-gradient(135deg, rgba(217, 155, 82, 0.1) 0%, rgba(217, 155, 82, 0.05) 100%);
+  border-bottom: 1px solid rgba(217, 155, 82, 0.2);
+  text-align: center;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.heroContent h1 {
+  font-size: 2.5rem;
+  color: #F5EFE6;
+  margin-bottom: 10px;
+}
+
+.heroContent p {
+  font-size: 1.1rem;
+  color: #C8B9A6;
+  margin: 0;
+}
+
+/* Content */
+.content {
+  padding: 80px 20px;
+  background: #120E0C;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+}
+
+.info h2,
+.formWrapper h2 {
+  font-size: 1.8rem;
+  color: #F5EFE6;
+  margin-bottom: 30px;
+}
+
+/* Info Section */
+.infoItem {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.icon {
+  font-size: 2rem;
+  flex-shrink: 0;
+}
+
+.infoItem h3 {
+  color: #D99B52;
+  margin: 0 0 5px 0;
+}
+
+.infoItem p {
+  color: #C8B9A6;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.infoItem a {
+  color: #D99B52;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.infoItem a:hover {
+  color: #E8B77A;
+}
+
+.social {
+  margin-top: 40px;
+  padding-top: 40px;
+  border-top: 1px solid rgba(58, 46, 38, 0.3);
+}
+
+.social h3 {
+  color: #D99B52;
+  margin-bottom: 15px;
+}
+
+.socialLinks {
+  display: flex;
+  gap: 15px;
+}
+
+.socialLinks a {
+  font-size: 1.5rem;
+  transition: transform 0.3s ease;
+  display: inline-block;
+}
+
+.socialLinks a:hover {
+  transform: scale(1.2);
+}
+
+/* Form Section */
+.formWrapper {
+  background: rgba(28, 22, 19, 0.6);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(58, 46, 38, 0.3);
+  padding: 40px;
+  border-radius: 8px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.error {
+  background: rgba(200, 50, 50, 0.1);
+  border: 1px solid rgba(200, 50, 50, 0.3);
+  color: #FF9999;
+  padding: 12px;
+  border-radius: 4px;
+  font-size: 0.95rem;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+}
+
+.formGroup label {
+  color: #D99B52;
+  margin-bottom: 8px;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.input,
+.select,
+.textarea {
+  background: rgba(18, 14, 12, 0.5);
+  border: 1px solid rgba(58, 46, 38, 0.5);
+  color: #F5EFE6;
+  padding: 12px;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.input:focus,
+.select:focus,
+.textarea:focus {
+  outline: none;
+  border-color: #D99B52;
+  background: rgba(18, 14, 12, 0.7);
+  box-shadow: 0 0 0 3px rgba(217, 155, 82, 0.1);
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 150px;
+  font-family: inherit;
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: #9D8B7E;
+}
+
+.honeypot {
+  display: none;
+}
+
+.submitBtn {
+  padding: 12px 30px;
+  background: #D99B52;
+  color: #120E0C;
+  border: none;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 10px;
+}
+
+.submitBtn:hover:not(:disabled) {
+  background: #E8B77A;
+  transform: translateY(-2px);
+}
+
+.submitBtn:disabled {
+  background: #9D8B7E;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Success Message */
+.successMessage {
+  text-align: center;
+  padding: 40px;
+}
+
+.successIcon {
+  font-size: 4rem;
+  color: #D99B52;
+  margin-bottom: 20px;
+  display: block;
+}
+
+.successMessage h3 {
+  font-size: 1.5rem;
+  color: #F5EFE6;
+  margin-bottom: 10px;
+}
+
+.successMessage p {
+  color: #C8B9A6;
+  margin-bottom: 25px;
+  line-height: 1.6;
+}
+
+.resetButton {
+  padding: 10px 24px;
+  background: rgba(217, 155, 82, 0.1);
+  border: 1px solid #D99B52;
+  color: #D99B52;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.resetButton:hover {
+  background: rgba(217, 155, 82, 0.2);
+}
+
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .formWrapper {
+    padding: 30px;
+  }
+}
+
+@media (max-width: 768px) {
+  .contact {
+    margin-top: 60px;
+  }
+
+  .hero {
+    padding: 60px 15px;
+  }
+
+  .heroContent h1 {
+    font-size: 1.8rem;
+  }
+
+  .heroContent p {
+    font-size: 1rem;
+  }
+
+  .content {
+    padding: 40px 15px;
+  }
+
+  .info h2,
+  .formWrapper h2 {
+    font-size: 1.5rem;
+  }
+
+  .formWrapper {
+    padding: 20px;
+  }
+
+  .form {
+    gap: 15px;
+  }
+}

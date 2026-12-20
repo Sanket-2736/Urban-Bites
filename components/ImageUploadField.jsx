@@ -1,6 +1,8 @@
 'use client';
 
 import { useState } from 'react';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faCamera } from '@fortawesome/free-solid-svg-icons';
 
 export default function ImageUploadField({ 
   label = 'Product Image',
@@ -242,7 +244,9 @@ export default function ImageUploadField({
             }
           }}
         >
-          <div className="upload-icon">📷</div>
+          <div className="upload-icon">
+            <FontAwesomeIcon icon={faCamera} />
+          </div>
           <div className="upload-text">
             {uploading ? 'Uploading...' : 'Click to upload or drag and drop'}
           </div>

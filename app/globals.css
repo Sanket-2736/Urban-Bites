@@ -1,26 +1,198 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-serif), "Cormorant Garamond", Georgia, serif;
+  --font-display: var(--font-display), "Fraunces", Georgia, serif;
+  --font-sans: var(--font-sans), "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: var(--font-mono), "JetBrains Mono", ui-monospace, monospace;
+
+  --color-espresso: #120E0C;
+  --color-roast: #1C1613;
+  --color-roast-light: #261E1A;
+  --color-amber: #D99B52;
+  --color-amber-light: #E8B77A;
+  --color-border-warm: #3A2E26;
+  --color-cream: #F5EFE6;
+  --color-sand: #C8B9A6;
+  --color-muted: #9D8B7E;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  --font-display-serif: var(--font-display);
+  --color-bg: #120E0C;
+  --color-surface: #1C1613;
+  --color-glass: rgba(28, 22, 19, 0.78);
+  --color-text: #F5EFE6;
+  --color-text-secondary: #C8B9A6;
+  --color-text-tertiary: #9D8B7E;
+  --color-accent: #D99B52;
+  --color-accent-light: #E8B77A;
+  --color-border: #3A2E26;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #120E0C;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-text);
+    background-color: var(--color-bg);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    color: var(--color-text);
+  }
+
+  h4, h5, h6 {
+    font-family: var(--font-sans);
+    color: var(--color-text);
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-bg);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Fixed Ambient Espresso Background */
+.fixed-background {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background-color: var(--color-bg);
+  background-image:
+    radial-gradient(ellipse at 18% 20%, rgba(217, 155, 82, 0.06) 0%, transparent 48%),
+    radial-gradient(ellipse at 82% 78%, rgba(217, 155, 82, 0.04) 0%, transparent 45%),
+    radial-gradient(ellipse at 50% 50%, rgba(28, 22, 19, 0.6) 0%, transparent 70%);
+}
+
+/* Glassmorphic Panel */
+.glass-panel {
+  background: rgba(28, 22, 19, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid #3A2E26;
+}
+
+/* Pull Quote (Editorial) */
+.pull-quote {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--color-text);
+}
+
+/* Eyebrow / Kicker */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Typographic Accent Rule */
+.rule {
+  display: block;
+  height: 2px;
+  width: 60px;
+  background: linear-gradient(90deg, #D99B52, rgba(217, 155, 82, 0.15));
+  border: none;
+}
+
+/* Tabular Numbers */
+.tabular {
+  font-variant-numeric: tabular-nums;
+  font-family: var(--font-mono);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #120E0C;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3A2E26;
+  border-radius: 9999px;
+  border: 2px solid #120E0C;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #D99B52;
+}
+
+* {
+  scrollbar-color: #3A2E26 #120E0C;
+  scrollbar-width: thin;
+}
+
+/* Hide horizontal scrollbar on pill rows */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Scoped Admin Shell Form & Native Control Contrast */
+.admin-shell input:not([type="checkbox"]):not([type="radio"]),
+.admin-shell select,
+.admin-shell textarea {
+  background-color: #120E0C;
+  color: #F5EFE6;
+  border-color: #4A3B31;
+  color-scheme: dark;
+}
+
+.admin-shell input::placeholder,
+.admin-shell textarea::placeholder {
+  color: #A89885;
+}
+
+.admin-shell select option {
+  background-color: #1C1613;
+  color: #F5EFE6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

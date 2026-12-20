@@ -1,20 +1,21 @@
 .ordersPage {
   max-width: 1400px;
   margin: 0 auto;
+  color: #F5EFE6;
 }
 
 .filterSection {
-  background: white;
+  background: #1C1613;
+  border: 1px solid #3A2E26;
   padding: 20px;
-  border-radius: 8px;
+  border-radius: 12px;
   margin-bottom: 20px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
 }
 
 .filterSection h2 {
-  margin: 0 0 15px 0;
-  font-size: 1.4rem;
-  color: #2c3e50;
+  margin: 0 0 16px 0;
+  font-size: 1.35rem;
+  color: #F5EFE6;
 }
 
 .filterForm {
@@ -26,12 +27,18 @@
 
 .searchInput,
 .select,
-.dateInput,
-.filterBtn {
-  padding: 8px 12px;
-  border: 1px solid #ddd;
-  border-radius: 4px;
-  font-size: 0.95rem;
+.dateInput {
+  padding: 9px 12px;
+  background-color: #120E0C;
+  color: #F5EFE6;
+  border: 1px solid #4A3B31;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  color-scheme: dark;
+}
+
+.searchInput::placeholder {
+  color: #A89885;
 }
 
 .searchInput {
@@ -43,30 +50,37 @@
   min-width: 150px;
 }
 
+.select option {
+  background-color: #1C1613;
+  color: #F5EFE6;
+}
+
 .dateInput {
   min-width: 140px;
 }
 
 .filterBtn {
-  padding: 8px 20px;
-  background-color: #3498db;
-  color: white;
+  padding: 9px 20px;
+  background-color: #D99B52;
+  color: #120E0C;
   border: none;
+  border-radius: 8px;
   cursor: pointer;
-  transition: background-color 0.3s ease;
-  font-weight: 500;
+  transition: background-color 0.2s ease;
+  font-weight: 600;
+  font-size: 0.9rem;
 }
 
 .filterBtn:hover {
-  background-color: #2980b9;
+  background-color: #E8B77A;
 }
 
 /* Table */
 .tableContainer {
-  background: white;
-  border-radius: 8px;
+  background: #1C1613;
+  border: 1px solid #3A2E26;
+  border-radius: 12px;
   overflow: hidden;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
   overflow-x: auto;
   margin-bottom: 20px;
 }
@@ -74,60 +88,68 @@
 .ordersTable {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
 }
 
 .ordersTable th {
-  background-color: #f5f5f5;
-  padding: 12px;
+  background-color: #120E0C;
+  padding: 14px 12px;
   text-align: left;
   font-weight: 600;
-  border-bottom: 2px solid #ddd;
-  color: #2c3e50;
+  border-bottom: 1px solid #3A2E26;
+  color: #C8B9A6;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
   white-space: nowrap;
 }
 
 .ordersTable td {
-  padding: 12px;
-  border-bottom: 1px solid #eee;
+  padding: 14px 12px;
+  border-bottom: 1px solid #3A2E26;
+  color: #F5EFE6;
+  font-variant-numeric: tabular-nums;
 }
 
 .ordersTable tbody tr:hover {
-  background-color: #f9f9f9;
+  background-color: rgba(217, 155, 82, 0.06);
 }
 
 .ordersTable code {
-  background-color: #f5f5f5;
-  padding: 2px 6px;
-  border-radius: 3px;
+  background-color: #120E0C;
+  border: 1px solid #3A2E26;
+  padding: 3px 8px;
+  border-radius: 4px;
   font-family: monospace;
   font-size: 0.85rem;
-  color: #c0392b;
+  color: #E8B77A;
 }
 
 .badge {
   display: inline-block;
-  padding: 4px 8px;
-  border-radius: 4px;
-  color: white;
-  font-size: 0.85rem;
-  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  color: #FFFFFF;
+  font-size: 0.78rem;
+  font-weight: 600;
   white-space: nowrap;
 }
 
 .viewBtn {
   display: inline-block;
-  padding: 6px 12px;
-  background-color: #3498db;
-  color: white;
+  padding: 6px 14px;
+  background-color: #D99B52;
+  color: #120E0C;
   text-decoration: none;
-  border-radius: 4px;
+  border-radius: 6px;
   font-size: 0.85rem;
-  transition: background-color 0.3s ease;
+  font-weight: 600;
+  transition: background-color 0.2s ease;
 }
 
 .viewBtn:hover {
-  background-color: #2980b9;
+  background-color: #E8B77A;
+  color: #120E0C;
 }
 
 /* Pagination */
@@ -136,95 +158,47 @@
   justify-content: center;
   align-items: center;
   gap: 15px;
-  padding: 20px;
-  background: white;
-  border-radius: 8px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  padding: 18px;
+  background: #1C1613;
+  border: 1px solid #3A2E26;
+  border-radius: 12px;
 }
 
 .paginationBtn {
   padding: 8px 16px;
-  background-color: #3498db;
-  color: white;
+  background-color: #D99B52;
+  color: #120E0C;
   border: none;
-  border-radius: 4px;
+  border-radius: 8px;
   cursor: pointer;
-  transition: background-color 0.3s ease;
-}
-
-.paginationBtn:hover:not(:disabled) {
-  background-color: #2980b9;
+  font-weight: 600;
+  font-size: 0.875rem;
 }
 
 .paginationBtn:disabled {
-  background-color: #bdc3c7;
+  background-color: #2A211C;
+  color: #A89885;
   cursor: not-allowed;
 }
 
 .pageInfo {
+  color: #C8B9A6;
+  font-size: 0.9rem;
   font-weight: 500;
-  color: #2c3e50;
-  min-width: 150px;
-  text-align: center;
 }
 
-/* States */
 .loading,
 .error,
 .noData {
-  background: white;
-  padding: 40px;
-  border-radius: 8px;
+  padding: 32px;
   text-align: center;
-  font-size: 1rem;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  background: #1C1613;
+  border: 1px solid #3A2E26;
+  border-radius: 12px;
+  color: #C8B9A6;
 }
 
 .error {
-  background-color: #fee;
-  color: #c33;
-}
-
-.noData {
-  color: #666;
-}
-
-@media (max-width: 768px) {
-  .filterForm {
-    flex-direction: column;
-  }
-
-  .searchInput,
-  .select,
-  .dateInput,
-  .filterBtn {
-    width: 100%;
-  }
-
-  .ordersTable {
-    font-size: 0.85rem;
-  }
-
-  .ordersTable th,
-  .ordersTable td {
-    padding: 8px;
-  }
-
-  .ordersTable code {
-    font-size: 0.7rem;
-  }
-
-  .viewBtn {
-    padding: 4px 8px;
-    font-size: 0.75rem;
-  }
-
-  .pagination {
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .paginationBtn {
-    width: 100%;
-  }
+  color: #FCA5A5;
+  border-color: rgba(239, 68, 68, 0.35);
 }
